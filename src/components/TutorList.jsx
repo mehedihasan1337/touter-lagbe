@@ -1,12 +1,17 @@
-// src/components/TeacherList.jsx
 import React, { useEffect, useState } from "react";
+import { collection, getDocs } from "firebase/firestore";
+import db from "../utlis/firebase";
 
 const TeacherList = () => {
   const [teachers, setTeachers] = useState([]);
 
   useEffect(() => {
-    const storedTeachers = JSON.parse(localStorage.getItem("teachers")) || [];
-    setTeachers(storedTeachers);
+    const fetchTeachers = async () => {
+      const querySnapshot = await getDocs(collection(db, "teachers"));
+      const studentList = querySnapshot.docs.map((doc) => doc.data());
+      setTeachers(studentList);
+    };
+       fetchTeachers();
   }, []);
 
   return (
